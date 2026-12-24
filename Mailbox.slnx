@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="Mailbox.Data/Mailbox.Data.csproj" Id="161ffde1-486c-4651-8dbd-77ad3071aa7c" />
   <Project Path="Mailbox.Domain/Mailbox.Domain.csproj" Id="a50a1b2e-4c72-4c29-b80c-a4af2ea4ed14" />
+  <Project Path="Mailbox.Presentation/Mailbox.Presentation.csproj" Id="c0e2fcab-7823-473b-aef5-c251c0db78bd" />
 </Solution>
