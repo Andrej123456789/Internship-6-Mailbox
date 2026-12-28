@@ -9,16 +9,16 @@ namespace Mailbox.Presentation.Menus
 {
     public class ProfileMenu : BaseMenu
     {
-        private readonly IMailboxService _mailboxService;
+        private readonly IUserService _userService;
 
-        public ProfileMenu(IMailboxService mailboxService)
+        public ProfileMenu(IUserService userService)
         {
-            _mailboxService = mailboxService;
+            _userService = userService;
         }
 
         protected override string Title => "Profile settings";
 
         protected override Dictionary<string, IMenuAction> BuildOptions() =>
-            ProfileActionsFactory.Create(_mailboxService);
+            ProfileActionsFactory.Create(_userService);
     }
 }

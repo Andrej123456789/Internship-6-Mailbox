@@ -8,11 +8,11 @@ namespace Mailbox.Presentation.Actions.Main
 {
     public class ProfileSettingsAction : IMenuAction
     {
-        private readonly IMailboxService _mailboxService;
+        private readonly IUserService _userService;
 
-        public ProfileSettingsAction(IMailboxService mailboxService)
+        public ProfileSettingsAction(IUserService userService)
         {
-            _mailboxService = mailboxService;
+            _userService = userService;
         }
 
         public string Description => "Profile settings";

@@ -2,41 +2,44 @@
 using System.Collections.Generic;
 using System.Text;
 
-using Mailbox.Presentation.Factories;
 using Mailbox.Presentation.Menus;
 
 namespace Mailbox.Presentation.Factories
 {
     public static class MenuFactory
     {
-        private static IMailboxAuthService _mailboxAuthService = null!;
-        private static IMailboxService _mailboxService = null!;
+        private static IAuthService _authService = null!;
+        private static IFolderService _folderService = null!;
+        private static IMailService _mailService = null!;
+        private static IUserService _userService = null!;
 
-        public static void Initialize(IMailboxAuthService mailboxAuthService, IMailboxService mailboxService)
+        public static void Initialize(IAuthService authService, IFolderService folderService, IMailService mailService, IUserService userService)
         {
-            _mailboxAuthService = mailboxAuthService;
-            _mailboxService = mailboxService;
+            _authService = authService;
+            _folderService = folderService;
+            _mailService = mailService;
+            _userService = userService;
         }
 
         public static BaseMenu CreateAuthMenu() =>
-            new AuthMenu(_mailboxAuthService);
+            new AuthMenu(_authService);
 
         public static BaseMenu CreateMainMenu() =>
-            new MainMenu(_mailboxAuthService, _mailboxService);
+            new MainMenu(_authService, _folderService, _mailService, _userService);
 
         public static BaseMenu CreateFoldersMenu() =>
-            new FoldersMenu(_mailboxService);
+            new FoldersMenu(_folderService);
 
         public static BaseMenu CreateFolderMenu(int folderId) =>
-            new FolderMenu(_mailboxService, folderId);
+            new FolderMenu(_mailService, folderId);
 
         public static BaseMenu CreateMailMenu(int mailId) =>
-            new MailMenu(_mailboxService, mailId);
+            new MailMenu(_mailService, _folderService, mailId);
 
         public static BaseMenu CreateProfileMenu() =>
-            new ProfileMenu(_mailboxService);
+            new ProfileMenu(_userService);
 
         public static BaseMenu CreateUsersMenu() =>
-            new UsersMenu(_mailboxAuthService, _mailboxService);
+            new UsersMenu(_userService);
     }
 }

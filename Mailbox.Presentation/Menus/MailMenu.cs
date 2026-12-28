@@ -9,18 +9,20 @@ namespace Mailbox.Presentation.Menus
 {
     public class MailMenu : BaseMenu
     {
-        private readonly IMailboxService _mailboxService;
+        private readonly IMailService _mailService;
+        private readonly IFolderService _folderService;
         private readonly int _mailId;
 
-        public MailMenu(IMailboxService mailboxService, int mailId)
+        public MailMenu(IMailService mailService, IFolderService folderService, int mailId)
         {
-            _mailboxService = mailboxService;
+            _mailService = mailService;
+            _folderService = folderService;
             _mailId = mailId;
         }
 
         protected override string Title => "Mail";
 
         protected override Dictionary<string, IMenuAction> BuildOptions() =>
-            MailActionsFactory.Create(_mailboxService, _mailId);
+            MailActionsFactory.Create(_mailService, _folderService, _mailId);
     }
 }

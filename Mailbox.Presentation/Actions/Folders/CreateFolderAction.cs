@@ -8,11 +8,11 @@ namespace Mailbox.Presentation.Actions.Folders
 {
     public class CreateFolderAction : IMenuAction
     {
-        private readonly IMailboxService _mailboxService;
+        private readonly IFolderService _folderService;
 
-        public CreateFolderAction(IMailboxService mailboxService)
+        public CreateFolderAction(IFolderService folderService)
         {
-            _mailboxService = mailboxService;
+            _folderService = folderService;
         }
 
         public string Description => "Create folder";

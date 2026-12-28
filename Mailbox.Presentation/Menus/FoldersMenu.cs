@@ -9,16 +9,16 @@ namespace Mailbox.Presentation.Menus
 {
     public class FoldersMenu : BaseMenu
     {
-        private readonly IMailboxService _mailboxService;
+        private readonly IFolderService _folderService;
 
-        public FoldersMenu(IMailboxService mailboxService)
+        public FoldersMenu(IFolderService folderService)
         {
-            _mailboxService = mailboxService;
+            _folderService = folderService;
         }
 
         protected override string Title => "My mails";
 
         protected override Dictionary<string, IMenuAction> BuildOptions() =>
-            FoldersActionsFactory.Create(_mailboxService);
+            FoldersActionsFactory.Create(_folderService);
     }
 }

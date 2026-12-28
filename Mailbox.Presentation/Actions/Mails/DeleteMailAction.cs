@@ -8,12 +8,12 @@ namespace Mailbox.Presentation.Actions.Mails
 {
     public class DeleteMailAction : IMenuAction
     {
-        private readonly IMailboxService _mailboxService;
+        private readonly IMailService _mailService;
         private readonly int _mailId;
 
-        public DeleteMailAction(IMailboxService mailboxService, int mailId)
+        public DeleteMailAction(IMailService mailService, int mailId)
         {
-            _mailboxService = mailboxService;
+            _mailService = mailService;
             _mailId = mailId;
         }
 

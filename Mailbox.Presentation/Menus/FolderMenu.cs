@@ -9,18 +9,18 @@ namespace Mailbox.Presentation.Menus
 {
     public class FolderMenu : BaseMenu
     {
-        private readonly IMailboxService _mailboxService;
+        private readonly IMailService _mailService;
         private readonly int _folderId;
 
-        public FolderMenu(IMailboxService mailboxService, int folderId)
+        public FolderMenu(IMailService mailService, int folderId)
         {
-            _mailboxService = mailboxService;
+            _mailService = mailService;
             _folderId = folderId;
         }
 
         protected override string Title => "Folder";
 
         protected override Dictionary<string, IMenuAction> BuildOptions() =>
-            FolderActionsFactory.Create(_mailboxService, _folderId);
+            FolderActionsFactory.Create(_mailService, _folderId);
     }
 }

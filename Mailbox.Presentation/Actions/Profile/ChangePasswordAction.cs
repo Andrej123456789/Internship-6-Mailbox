@@ -8,11 +8,11 @@ namespace Mailbox.Presentation.Actions.Profile
 {
     public class ChangePasswordAction : IMenuAction
     {
-        private readonly IMailboxService _mailboxService;
+        private readonly IUserService _userService;
 
-        public ChangePasswordAction(IMailboxService mailboxService)
+        public ChangePasswordAction(IUserService userService)
         {
-            _mailboxService = mailboxService;
+            _userService = userService;
         }
 
         public string Description => "Change password";

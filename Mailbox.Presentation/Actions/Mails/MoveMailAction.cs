@@ -8,12 +8,14 @@ namespace Mailbox.Presentation.Actions.Mails
 {
     public class MoveMailAction : IMenuAction
     {
-        private readonly IMailboxService _mailboxService;
+        private readonly IMailService _mailService;
+        private readonly IFolderService _folderService;
         private readonly int _mailId;
 
-        public MoveMailAction(IMailboxService mailboxService, int mailId)
+        public MoveMailAction(IMailService mailService, IFolderService folderService, int mailId)
         {
-            _mailboxService = mailboxService;
+            _mailService = mailService;
+            _folderService = folderService;
             _mailId = mailId;
         }
 

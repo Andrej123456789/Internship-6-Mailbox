@@ -11,12 +11,12 @@ namespace Mailbox.Presentation.Factories
 {
     public static class ProfileActionsFactory
     {
-        public static Dictionary<string, IMenuAction> Create(IMailboxService mailboxService)
+        public static Dictionary<string, IMenuAction> Create(IUserService userService)
         {
             return new MenuOptions()
-                .AddOption("1", new ChangeNameAction(mailboxService))
-                .AddOption("2", new ChangePasswordAction(mailboxService))
-                .AddOption("3", new ChangeEmailAction(mailboxService))
+                .AddOption("1", new ChangeNameAction(userService))
+                .AddOption("2", new ChangePasswordAction(userService))
+                .AddOption("3", new ChangeEmailAction(userService))
                 .AddOption("0", new ExitAction("Back"))
                 .Build();
         }

@@ -9,18 +9,16 @@ namespace Mailbox.Presentation.Menus
 {
     public class UsersMenu : BaseMenu
     {
-        private readonly IMailboxAuthService _mailboxAuthService;
-        private readonly IMailboxService _mailboxService;
+        private readonly IUserService _userService;
 
-        public UsersMenu(IMailboxAuthService mailboxAuthService, IMailboxService mailboxService)
+        public UsersMenu(IUserService userService)
         {
-            _mailboxAuthService = mailboxAuthService;
-            _mailboxService = mailboxService;
+            _userService = userService;
         }
 
         protected override string Title => "Manage users";
 
         protected override Dictionary<string, IMenuAction> BuildOptions() =>
-            UsersActionsFactory.Create(_mailboxAuthService, _mailboxService);
+            UsersActionsFactory.Create(_userService);
     }
 }

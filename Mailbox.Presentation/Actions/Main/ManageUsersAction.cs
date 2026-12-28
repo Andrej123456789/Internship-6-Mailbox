@@ -8,13 +8,11 @@ namespace Mailbox.Presentation.Actions.Main
 {
     public class ManageUsersAction : IMenuAction
     {
-        private readonly IMailboxAuthService _mailboxAuthService;
-        private readonly IMailboxService _mailboxService;
+        private readonly IUserService _userService;
 
-        public ManageUsersAction(IMailboxAuthService mailboxAuthService, IMailboxService mailboxService)
+        public ManageUsersAction(IUserService userService)
         {
-            _mailboxAuthService = mailboxAuthService;
-            _mailboxService = mailboxService;
+            _userService = userService;
         }
 
         public string Description => "Manage users";

@@ -8,11 +8,11 @@ namespace Mailbox.Presentation.Actions.Main
 {
     public class NewMailAction : IMenuAction
     {
-        private readonly IMailboxService _mailboxService;
+        private readonly IMailService _mailService;
 
-        public NewMailAction(IMailboxService mailboxService)
+        public NewMailAction(IMailService mailService)
         {
-            _mailboxService = mailboxService;
+            _mailService = mailService;
         }
 
         public string Description => "New mail";

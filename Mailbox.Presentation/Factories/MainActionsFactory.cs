@@ -1,0 +1,26 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+using Mailbox.Presentation.Actions;
+using Mailbox.Presentation.Actions.Auth;
+using Mailbox.Presentation.Actions.Main;
+using Mailbox.Presentation.Interfaces;
+using Mailbox.Presentation.Menus;
+
+namespace Mailbox.Presentation.Factories
+{
+    public static class MainActionsFactory
+    {
+        public static Dictionary<string, IMenuAction> Create(IAuthService authService, IFolderService folderService, IMailService mailService, IUserService userService)
+        {
+            return new MenuOptions()
+                .AddOption("1", new MyMailsAction(folderService))
+                .AddOption("2", new NewMailAction(mailService))
+                .AddOption("3", new ProfileSettingsAction(userService))
+                .AddOption("4", new ManageUsersAction(userService))
+                .AddOption("0", new LogoutAction(authService))
+                .Build();
+        }
+    }
+}

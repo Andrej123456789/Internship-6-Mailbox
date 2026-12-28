@@ -8,13 +8,11 @@ namespace Mailbox.Presentation.Actions.Users
 {
     public class DeleteUserAction : IMenuAction
     {
-        private readonly IMailboxAuthService _mailboxAuthService;
-        private readonly IMailboxService _mailboxService;
+        private readonly IUserService _userService;
 
-        public DeleteUserAction(IMailboxAuthService mailboxAuthService, IMailboxService mailboxService)
+        public DeleteUserAction(IUserService userService)
         {
-            _mailboxAuthService = mailboxAuthService;
-            _mailboxService = mailboxService;
+            _userService = userService;
         }
 
         public string Description => "Delete user";

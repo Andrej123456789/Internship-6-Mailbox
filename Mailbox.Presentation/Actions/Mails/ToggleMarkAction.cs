@@ -8,12 +8,12 @@ namespace Mailbox.Presentation.Actions.Mails
 {
     public class ToggleMarkAction : IMenuAction
     {
-        private readonly IMailboxService _mailboxService;
+        private readonly IMailService _mailService;
         private readonly int _mailId;
 
-        public ToggleMarkAction(IMailboxService mailboxService, int mailId)
+        public ToggleMarkAction(IMailService mailService, int mailId)
         {
-            _mailboxService = mailboxService;
+            _mailService = mailService;
             _mailId = mailId;
         }
 

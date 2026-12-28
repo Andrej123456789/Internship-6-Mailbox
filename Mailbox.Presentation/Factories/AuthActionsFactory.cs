@@ -9,13 +9,13 @@ using Mailbox.Presentation.Menus;
 
 namespace Mailbox.Presentation.Factories
 {
-    public static class MailboxAuthActionsFactory
+    public static class AuthActionsFactory
     {
-        public static Dictionary<string, IMenuAction> Create(IMailboxAuthService mailboxAuthService)
+        public static Dictionary<string, IMenuAction> Create(IAuthService authService)
         {
             return new MenuOptions()
-                .AddOption("1", new LoginAction(mailboxAuthService))
-                .AddOption("2", new SignupAction(mailboxAuthService))
+                .AddOption("1", new LoginAction(authService))
+                .AddOption("2", new SignupAction(authService))
                 .AddOption("0", new ExitAction())
                 .Build();
         }

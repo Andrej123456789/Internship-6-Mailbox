@@ -8,11 +8,11 @@ namespace Mailbox.Presentation.Actions.Profile
 {
     public class ChangeEmailAction : IMenuAction
     {
-        private readonly IMailboxService _mailboxService;
+        private readonly IUserService _userService;
 
-        public ChangeEmailAction(IMailboxService mailboxService)
+        public ChangeEmailAction(IUserService userService)
         {
-            _mailboxService = mailboxService;
+            _userService = userService;
         }
 
         public string Description => "Change email";

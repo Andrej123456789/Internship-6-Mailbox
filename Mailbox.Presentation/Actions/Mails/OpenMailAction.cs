@@ -8,12 +8,12 @@ namespace Mailbox.Presentation.Actions.Mails
 {
     public class OpenMailAction : IMenuAction
     {
-        private readonly IMailboxService _mailboxService;
+        private readonly IMailService _mailService;
         private readonly int _folderId;
 
-        public OpenMailAction(IMailboxService mailboxService, int folderId)
+        public OpenMailAction(IMailService mailService, int folderId)
         {
-            _mailboxService = mailboxService;
+            _mailService = mailService;
             _folderId = folderId;
         }
 

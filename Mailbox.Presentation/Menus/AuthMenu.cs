@@ -9,16 +9,16 @@ namespace Mailbox.Presentation.Menus
 {
     public class AuthMenu : BaseMenu
     {
-        private readonly IMailboxAuthService _mailboxAuthService;
+        private readonly IAuthService _authService;
 
-        public AuthMenu(IMailboxAuthService mailboxAuthService)
+        public AuthMenu(IAuthService authService)
         {
-            _mailboxAuthService = mailboxAuthService;
+            _authService = authService;
         }
 
         protected override string Title => "Mailbox - Auth";
 
         protected override Dictionary<string, IMenuAction> BuildOptions() =>
-            MailboxAuthActionsFactory.Create(_mailboxAuthService);
+            AuthActionsFactory.Create(_authService);
     }
 }

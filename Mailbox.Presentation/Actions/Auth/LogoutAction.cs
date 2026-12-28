@@ -8,11 +8,11 @@ namespace Mailbox.Presentation.Actions.Auth
 {
     public class LogoutAction : IMenuAction
     {
-        private readonly IMailboxAuthService _mailboxAuthService;
+        private readonly IAuthService _authService;
 
-        public LogoutAction(IMailboxAuthService mailboxAuthService)
+        public LogoutAction(IAuthService authService)
         {
-            _mailboxAuthService = mailboxAuthService;
+            _authService = authService;
         }
 
         public string Description => "Logout";

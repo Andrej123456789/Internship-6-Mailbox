@@ -8,11 +8,11 @@ namespace Mailbox.Presentation.Actions.Folders
 {
     public class DeleteFolderAction : IMenuAction
     {
-        private readonly IMailboxService _mailboxService;
+        private readonly IFolderService _folderService;
 
-        public DeleteFolderAction(IMailboxService mailboxService)
+        public DeleteFolderAction(IFolderService folderService)
         {
-            _mailboxService = mailboxService;
+            _folderService = folderService;
         }
 
         public string Description => "Delete folder";

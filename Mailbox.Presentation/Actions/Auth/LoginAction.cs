@@ -9,11 +9,11 @@ namespace Mailbox.Presentation.Actions.Auth
 {
     public class LoginAction : IMenuAction
     {
-        private readonly IMailboxAuthService _mailboxAuthService;
+        private readonly IAuthService _authService;
 
-        public LoginAction(IMailboxAuthService mailboxAuthService)
+        public LoginAction(IAuthService authService)
         {
-            _mailboxAuthService = mailboxAuthService;
+            _authService = authService;
         }
 
         public string Description => "Login";

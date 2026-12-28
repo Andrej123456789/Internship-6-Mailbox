@@ -8,13 +8,11 @@ namespace Mailbox.Presentation.Actions.Users
 {
     public class ChangeUserRoleAction : IMenuAction
     {
-        private readonly IMailboxAuthService _mailboxAuthService;
-        private readonly IMailboxService _mailboxService;
+        private readonly IUserService _userService;
 
-        public ChangeUserRoleAction(IMailboxAuthService mailboxAuthService, IMailboxService mailboxService)
+        public ChangeUserRoleAction(IUserService userService)
         {
-            _mailboxAuthService = mailboxAuthService;
-            _mailboxService = mailboxService;
+            _userService = userService;
         }
 
         public string Description => "Change user role";
