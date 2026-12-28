@@ -11,10 +11,10 @@ namespace Mailbox.Presentation
         static void Main(string[] args)
         {
             var mailboxAuthService = DbContext.CreateMailboxAuthService();
-            var mailboxService = DbContext.GetMailboxService();
+            var mailboxService = DbContext.CreateMailboxService();
 
-            MenuFactory.Initliaze(mailboxAuthService, mailboxService);
-            MenuFactory.CreateMainMenu(mailboxAuthService, mailboxService).Run();
+            MenuFactory.Initialize(mailboxAuthService, mailboxService);
+            MenuFactory.CreateAuthMenu().Run();
         }
     }
 }

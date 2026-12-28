@@ -12,7 +12,7 @@ namespace Mailbox.Presentation.Factories
         private static IMailboxAuthService _mailboxAuthService = null!;
         private static IMailboxService _mailboxService = null!;
 
-        public static void Initliaze(IMailboxAuthService mailboxAuthService, IMailboxService mailboxService)
+        public static void Initialize(IMailboxAuthService mailboxAuthService, IMailboxService mailboxService)
         {
             _mailboxAuthService = mailboxAuthService;
             _mailboxService = mailboxService;
@@ -22,9 +22,21 @@ namespace Mailbox.Presentation.Factories
             new AuthMenu(_mailboxAuthService);
 
         public static BaseMenu CreateMainMenu() =>
-            new MainMenu(_mailboxService);
+            new MainMenu(_mailboxAuthService, _mailboxService);
+
+        public static BaseMenu CreateFoldersMenu() =>
+            new FoldersMenu(_mailboxService);
+
+        public static BaseMenu CreateFolderMenu(int folderId) =>
+            new FolderMenu(_mailboxService, folderId);
 
         public static BaseMenu CreateMailMenu(int mailId) =>
             new MailMenu(_mailboxService, mailId);
+
+        public static BaseMenu CreateProfileMenu() =>
+            new ProfileMenu(_mailboxService);
+
+        public static BaseMenu CreateUsersMenu() =>
+            new UsersMenu(_mailboxAuthService, _mailboxService);
     }
 }
