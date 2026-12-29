@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
+using Mailbox.Domain.Factories;
 using Mailbox.Presentation.Factories;
 
 namespace Mailbox.Presentation
