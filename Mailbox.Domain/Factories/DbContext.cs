@@ -14,6 +14,8 @@ namespace Mailbox.Domain.Factories
 {
     public static class DbContext
     {
+        private static MailboxDbContext? _dbContext;
+
         private static DbContextOptions<MailboxDbContext> CreateDbContextOptions()
         {
             var configuration = new ConfigurationBuilder()
@@ -30,6 +32,8 @@ namespace Mailbox.Domain.Factories
             var options = CreateDbContextOptions();
             return new MailboxDbContext(options);
         }
+
+        private static MailboxDbContext GetDbContext() => _dbContext ??= CreateDbContext();
 
         public static IAuthService CreateAuthService()
         {
