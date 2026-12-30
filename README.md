@@ -51,4 +51,12 @@ Run these commands from the root folder.
 
 The seed is defined in `Mailbox.Data/Seed/DataSeed.cs` and is part of the migrations.
 
-Seed accounts: admin `admin@mailbox.com` / `admin123`, user `ana@mailbox.com` / `ana12345`.
+## Seed accounts
+
+| Email              | Password  | Role  |
+| ------------------ | --------- | ----- |
+| admin@mailbox.com  | admin123  | Admin |
+| ana@mailbox.com    | ana12345  | User  |
+| ivan@mailbox.com   | ivan1234  | User  |
+| marija@mailbox.com | marija123 | User  |
+| petar@mailbox.com  | petar123  | User  |
