@@ -2,6 +2,8 @@
 using System.Collections.Generic;
 using System.Text;
 
+using Mailbox.Domain.Validation;
+
 namespace Mailbox.Presentation.Helpers
 {
     public static class Writer

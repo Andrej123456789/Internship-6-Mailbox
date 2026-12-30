@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
+using Mailbox.Domain.Interfaces.Services;
 using Mailbox.Presentation.Interfaces;
 
 namespace Mailbox.Presentation.Actions.Profile
