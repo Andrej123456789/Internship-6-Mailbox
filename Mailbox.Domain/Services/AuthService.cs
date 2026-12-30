@@ -20,6 +20,11 @@ namespace Mailbox.Domain.Services
             _userRepository = userRepository;
         }
 
+        public ResponseResult ValidateEmail(string email)
+        {
+            throw new NotImplementedException();
+        }
+
         public ResponseResult Login(string email, string password)
         {
             throw new NotImplementedException();

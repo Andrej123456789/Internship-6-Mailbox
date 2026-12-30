@@ -11,13 +11,13 @@ namespace Mailbox.Presentation.Actions.Mails
     {
         private readonly IMailService _mailService;
         private readonly IFolderService _folderService;
-        private readonly int _mailId;
+        private readonly int _entryId;
 
-        public MoveMailAction(IMailService mailService, IFolderService folderService, int mailId)
+        public MoveMailAction(IMailService mailService, IFolderService folderService, int entryId)
         {
             _mailService = mailService;
             _folderService = folderService;
-            _mailId = mailId;
+            _entryId = entryId;
         }
 
         public string Description => "Move to folder";

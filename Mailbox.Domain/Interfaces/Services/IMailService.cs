@@ -11,6 +11,7 @@ namespace Mailbox.Domain.Interfaces.Services
     {
         IEnumerable<MailboxEntry> GetMails(int folderId);
         MailboxEntry? OpenMail(int entryId);
+        ResponseResult ValidateRecipients(IEnumerable<string> recipientEmails);
         ResponseResult SendMail(IEnumerable<string> recipientEmails, string subject, string body);
         ResponseResult Reply(int entryId, string body);
         ResponseResult ToggleStar(int entryId);

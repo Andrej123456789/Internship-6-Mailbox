@@ -9,5 +9,15 @@ namespace Mailbox.Domain.Validation
         public static bool IsNotEmpty(string input) => !string.IsNullOrWhiteSpace(input);
         public static bool IsWithinLength(string input, int maxLength) => input.Length <= maxLength;
         public static bool IsInRange(int value, int min, int max) => value >= min && value <= max;
+
+        public static bool IsValidEmail(string email)
+        {
+            throw new NotImplementedException();
+        }
+
+        public static bool IsValidPassword(string password)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

@@ -34,8 +34,8 @@ namespace Mailbox.Presentation.Factories
         public static BaseMenu CreateFolderMenu(int folderId) =>
             new FolderMenu(_mailService, folderId);
 
-        public static BaseMenu CreateMailMenu(int mailId) =>
-            new MailMenu(_mailService, _folderService, mailId);
+        public static BaseMenu CreateMailMenu(int entryId) =>
+            new MailMenu(_mailService, _folderService, entryId);
 
         public static BaseMenu CreateProfileMenu() =>
             new ProfileMenu(_userService);

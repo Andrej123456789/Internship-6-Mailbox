@@ -10,12 +10,12 @@ namespace Mailbox.Presentation.Actions.Mails
     public class ToggleMarkAction : IMenuAction
     {
         private readonly IMailService _mailService;
-        private readonly int _mailId;
+        private readonly int _entryId;
 
-        public ToggleMarkAction(IMailService mailService, int mailId)
+        public ToggleMarkAction(IMailService mailService, int entryId)
         {
             _mailService = mailService;
-            _mailId = mailId;
+            _entryId = entryId;
         }
 
         public string Description => "Mark / unmark";

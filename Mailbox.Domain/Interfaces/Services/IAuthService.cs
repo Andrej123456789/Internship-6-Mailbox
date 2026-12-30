@@ -11,6 +11,7 @@ namespace Mailbox.Domain.Interfaces.Services
     {
         User? CurrentUser { get; }
 
+        ResponseResult ValidateEmail(string email);
         ResponseResult Login(string email, string password);
         ResponseResult Signup(string fullName, string email, string password, string confirmPassword);
         void Logout();

@@ -8,6 +8,7 @@ namespace Mailbox.Data.Constants
     {
         public const int UserFullNameMaxLength = 100;
         public const int UserEmailMaxLength = 250;
+        public const int UserPasswordMinLength = 8;
         public const int UserPasswordMaxLength = 20;
         public const int UserRoleMaxLength = 20;
 

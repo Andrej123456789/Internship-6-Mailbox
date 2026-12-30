@@ -10,12 +10,12 @@ namespace Mailbox.Presentation.Actions.Mails
     public class ReplyAction : IMenuAction
     {
         private readonly IMailService _mailService;
-        private readonly int _mailId;
+        private readonly int _entryId;
 
-        public ReplyAction(IMailService mailService, int mailId)
+        public ReplyAction(IMailService mailService, int entryId)
         {
             _mailService = mailService;
-            _mailId = mailId;
+            _entryId = entryId;
         }
 
         public string Description => "Reply";

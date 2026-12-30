@@ -12,6 +12,8 @@ namespace Mailbox.Presentation.Menus
         protected abstract string Title { get; }
         protected abstract Dictionary<string, IMenuAction> BuildOptions();
 
+        protected virtual void ShowContent() { }
+
         public void Run()
         {
             var options = BuildOptions();
@@ -20,6 +22,7 @@ namespace Mailbox.Presentation.Menus
             {
                 Console.Clear();
                 Console.WriteLine($"=== {Title} ===");
+                ShowContent();
 
                 foreach (var (key, action) in options)
                 {

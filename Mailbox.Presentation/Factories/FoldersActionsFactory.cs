@@ -16,8 +16,7 @@ namespace Mailbox.Presentation.Factories
         {
             return new MenuOptions()
                 .AddOption("1", new OpenFolderAction(folderService))
-                .AddOption("2", new CreateFolderAction(folderService))
-                .AddOption("3", new DeleteFolderAction(folderService))
+                .AddOption("2", new FolderCommandAction(folderService))
                 .AddOption("0", new ExitAction("Back"))
                 .Build();
         }

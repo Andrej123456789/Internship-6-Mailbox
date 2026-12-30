@@ -41,6 +41,11 @@ namespace Mailbox.Domain.Services
             throw new NotImplementedException();
         }
 
+        public ResponseResult ValidateRecipients(IEnumerable<string> recipientEmails)
+        {
+            throw new NotImplementedException();
+        }
+
         public ResponseResult SendMail(IEnumerable<string> recipientEmails, string subject, string body)
         {
             throw new NotImplementedException();

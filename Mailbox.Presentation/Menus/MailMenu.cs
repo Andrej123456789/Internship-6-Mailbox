@@ -12,18 +12,23 @@ namespace Mailbox.Presentation.Menus
     {
         private readonly IMailService _mailService;
         private readonly IFolderService _folderService;
-        private readonly int _mailId;
+        private readonly int _entryId;
 
-        public MailMenu(IMailService mailService, IFolderService folderService, int mailId)
+        public MailMenu(IMailService mailService, IFolderService folderService, int entryId)
         {
             _mailService = mailService;
             _folderService = folderService;
-            _mailId = mailId;
+            _entryId = entryId;
         }
 
         protected override string Title => "Mail";
 
+        protected override void ShowContent()
+        {
+            throw new NotImplementedException();
+        }
+
         protected override Dictionary<string, IMenuAction> BuildOptions() =>
-            MailActionsFactory.Create(_mailService, _folderService, _mailId);
+            MailActionsFactory.Create(_mailService, _folderService, _entryId);
     }
 }

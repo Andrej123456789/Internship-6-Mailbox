@@ -19,6 +19,11 @@ namespace Mailbox.Presentation.Menus
 
         protected override string Title => "Manage users";
 
+        protected override void ShowContent()
+        {
+            throw new NotImplementedException();
+        }
+
         protected override Dictionary<string, IMenuAction> BuildOptions() =>
             UsersActionsFactory.Create(_userService);
     }

@@ -6,6 +6,8 @@ namespace Mailbox.Presentation.Helpers
 {
     public static class Reader
     {
+        public const string ExitCommand = "/exit";
+
         public static string ReadInput(string prompt)
         {
             Console.Write(prompt);
@@ -22,6 +24,16 @@ namespace Mailbox.Presentation.Helpers
         {
             var input = ReadInput($"{prompt} (y/n): ");
             return input.Equals("y", StringComparison.OrdinalIgnoreCase);
+        }
+
+        public static bool IsExitCommand(string input)
+        {
+            return input.Equals(ExitCommand, StringComparison.OrdinalIgnoreCase);
+        }
+
+        public static string? ReadMultiline(string prompt)
+        {
+            throw new NotImplementedException();
         }
 
         public static void PressAnyKey()

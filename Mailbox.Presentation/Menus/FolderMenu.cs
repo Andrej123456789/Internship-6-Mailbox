@@ -21,6 +21,11 @@ namespace Mailbox.Presentation.Menus
 
         protected override string Title => "Folder";
 
+        protected override void ShowContent()
+        {
+            throw new NotImplementedException();
+        }
+
         protected override Dictionary<string, IMenuAction> BuildOptions() =>
             FolderActionsFactory.Create(_mailService, _folderId);
     }
