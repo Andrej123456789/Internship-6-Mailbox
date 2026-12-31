@@ -10,13 +10,8 @@ Console .NET + EF Core application simulating a mailbox with a PostgreSQL databa
 - .NET 10 SDK
 - PostgreSQL
 - EF Core tools: `dotnet tool install --global dotnet-ef`
-- NuGet packages in `Mailbox.Data` project:
-    - Microsoft.EntityFrameworkCore.Design (v10.0.16)
-    - Microsoft.EntityFrameworkCore.Relational (v10.0.16)
-    - Microsoft.EntityFrameworkCore.Tools (v10.0.16)
-    - Microsoft.Extensions.Configuration.FileExtensions (v10.0.16)
-    - Microsoft.Extensions.Configuration.Json (v10.0.16)
-    - Npgsql.EntityFrameworkCore.PostgreSQL (v10.0.4)
+
+NuGet packages are restored automatically on build.
 
 ### Cloning
 
